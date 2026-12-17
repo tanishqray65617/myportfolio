@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanishq Ray — Pixel portrait</title>
+<style>
+@font-face{font-family:mono;src:url('/node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2')}
+body{margin:0;background:#dedede;color:black;font:12px mono,monospace;height:240vh}
+main{position:sticky;top:0;height:100dvh;overflow:hidden}
+canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(94dvh,112vw);width:auto;image-rendering:pixelated}
+header{display:flex;justify-content:space-between;padding:22px;text-transform:uppercase}
+strong{font: bold 23px/1 Arial;letter-spacing:-1.5px}
+@media(max-aspect-ratio:1/1){canvas{bottom:50%;transform:translate(-50%,50%);mask-image:linear-gradient(black 99.9%,transparent)}header{font-size:10px;padding:16px}}
+@media(prefers-reduced-motion:reduce){body{height:100dvh}span{display:none}}
+</style>
+<main>
+<header><strong>Tanishq Ray</strong><span>Move + scroll ↕</span></header>
+<canvas width="320" height="350" role="img" aria-label="Dithered portrait of Tanishq with his hand on his chin"></canvas>
+</main>
+<script type="module" src="./portrait.js"></script>
+</html>

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Design Tokens — Monochromatic Editorial Foundation
+   ========================================================================== */
+
+:root {
+  /* Monochromatic Colour System (No accent colours finalized yet) */
+  --color-paper-ink: #1E1E1E;
+  --color-linen: #E9E4D8;
+  --color-paper-rule: #D2CBBB;
+  --color-void: #141414;
+  --color-surface: #1C1C1C;
+  --color-ink: #F4EFE4;
+  --color-ink-secondary: #D1CFC0;
+  --color-ink-muted: #5E5A52;
+  --color-hairline: rgba(244, 239, 228, 0.14);
+  --color-hairline-strong: rgba(244, 239, 228, 0.32);
+
+  /* Typography */
+  --font-grotesk: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-wordmark: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Type Scale */
+  --text-micro: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
+  --text-body: clamp(0.875rem, 0.84rem + 0.18vw, 1rem);
+  --text-editorial: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --text-display: clamp(2.75rem, 9.5vw, 9.5rem);
+
+  /* Spacing & Layout */
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 240ms;
+  --duration-medium: 600ms;
+  --duration-slow: 1100ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-overlay: 40;
+  --z-preloader: 100;
+}

@@ -1,0 +1,55 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  ::view-transition {
+    background: var(--color-void);
+    overflow: clip;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 2;
+    transform-origin: center 34%;
+    animation: departing-page 940ms both;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+    animation: arriving-page 940ms cubic-bezier(0.24, 0.64, 0.24, 1) both;
+  }
+
+  @keyframes departing-page {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.24, 0.65, 0.24, 1);
+    }
+    36% {
+      transform: translateY(-1.25%) scale(0.955) rotate(-1.4deg);
+      animation-timing-function: cubic-bezier(0.47, 0.03, 0.63, 0.97);
+    }
+    100% {
+      transform: translateY(114%) scale(0.91) rotate(-3deg);
+    }
+  }
+
+  @keyframes arriving-page {
+    from {
+      opacity: 0.73;
+      transform: translateY(1%) scale(1.015);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}

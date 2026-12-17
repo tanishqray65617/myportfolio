@@ -1,0 +1,135 @@
+.portfolio-main--interior {
+  padding-top: 3.5rem;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: 0.5rem;
+  left: var(--gutter);
+  z-index: calc(var(--z-preloader) + 1);
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-void);
+}
+
+.page-header,
+.page-content {
+  padding-inline: var(--gutter);
+}
+
+.page-header {
+  padding-block: clamp(3.5rem, 9vw, 9rem) clamp(2.5rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--color-paper-rule);
+}
+
+.page-header h1 {
+  max-width: 19ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 7.8vw, 9rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  overflow-wrap: anywhere;
+}
+
+.page-header .page-link {
+  margin-bottom: 2rem;
+}
+
+.page-meta,
+.page-link,
+.detail-tags {
+  font: 400 var(--text-micro)/1.5 var(--font-mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.page-meta {
+  margin: 0 0 1rem;
+  color: var(--color-ink-muted);
+}
+
+.page-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.page-link:hover {
+  color: var(--color-ink-muted);
+}
+
+.page-content {
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.home-about,
+.detail-body {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.home-about > p,
+.detail-body > p {
+  max-width: 37ch;
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.home-about > a {
+  justify-self: start;
+}
+
+.detail-tags,
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.detail-tags {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink-muted);
+}
+
+.page-neighbors {
+  display: grid;
+  gap: 2rem;
+  border-top: 1px solid var(--color-paper-rule);
+}
+
+.page-neighbors a {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  font-size: clamp(1.3rem, 3vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.page-neighbors a:hover > :last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+@media (min-width: 768px) {
+  .home-about,
+  .detail-body {
+    grid-template-columns: 2.25fr 1fr;
+  }
+
+  .page-neighbors {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-neighbors a:nth-child(2) {
+    justify-items: end;
+    text-align: end;
+  }
+}

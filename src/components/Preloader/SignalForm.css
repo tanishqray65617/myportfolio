@@ -1,0 +1,30 @@
+.signal-form {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  perspective: 850px;
+}
+
+.signal-form__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.signal-form__corner {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: solid var(--color-hairline-strong);
+}
+
+.signal-form__corner--top {
+  inset: 0 0 auto auto;
+  border-width: 1px 1px 0 0;
+}
+
+.signal-form__corner--bottom {
+  inset: auto auto 0 0;
+  border-width: 0 0 1px 1px;
+}

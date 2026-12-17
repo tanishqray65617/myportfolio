@@ -1,0 +1,86 @@
+.home-statement {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(5.75rem, 14svh, 10rem) var(--gutter) clamp(2.5rem, 6svh, 5rem);
+  background: var(--color-ink);
+}
+
+.home-statement__inner {
+  display: grid;
+  width: 100%;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.home-statement__copy {
+  max-width: 32ch;
+  margin: 0;
+  font-family: var(--font-grotesk);
+  font-size: clamp(2rem, 4.8vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--color-ink-muted);
+}
+
+.home-statement__line {
+  display: block;
+}
+
+.home-statement__word {
+  display: inline;
+  will-change: color;
+}
+
+.home-statement__link {
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .home-statement__inner {
+    grid-template-columns: 3.2fr 1fr;
+    gap: 3rem;
+  }
+
+  .home-statement__link {
+    justify-self: end;
+    margin-top: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-statement__copy,
+  .home-statement__word {
+    color: var(--color-paper-ink);
+  }
+}
+
+/* Keep the note with its word and out of the line-height calculation. */
+.home-statement__annotated {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.home-statement__note {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  width: clamp(5.2em, 28vw, 6.3em);
+  height: 0;
+  margin-inline-start: 0.16em;
+}
+
+.home-statement__note svg {
+  position: absolute;
+  top: -0.62em;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 480px) {
+  .home-statement__note { width: min(5.2em, 48vw); }
+}

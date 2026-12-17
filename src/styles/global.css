@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/montserrat/900.css";
+@import "lenis/dist/lenis.css";
+@import "./tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-paper-ink);
+    font-family: var(--font-grotesk);
+    font-feature-settings: "ss01" on, "ss03" on;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 4rem;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-ink);
+    color: var(--color-paper-ink);
+    overflow-x: clip;
+  }
+
+  html.is-scroll-locked,
+  html.is-scroll-locked body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background-color: var(--color-paper-ink);
+    color: var(--color-ink);
+  }
+}
+
+html.lenis.lenis-stopped.is-scroll-locked {
+  overflow: hidden;
+}
+
+/* Wordmark mask utilities for GSAP reveal choreography */
+.wordmark-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.wordmark-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

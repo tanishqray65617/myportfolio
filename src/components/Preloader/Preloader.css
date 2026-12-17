@@ -1,0 +1,16 @@
+.opening {
+  position: fixed;
+  z-index: var(--z-preloader);
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  fill: var(--color-void);
+}
+
+.opening__paper {
+  fill: #E9E4D8;
+}
+
