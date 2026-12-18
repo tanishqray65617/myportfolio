@@ -23,7 +23,12 @@ export function Navigation({ page }: { page: SitePage }) {
 
   useEffect(() => {
     const hero = page.kind === 'home' ? document.querySelector('.intro') : null;
-    const onScroll = () => setOverHero((hero?.getBoundingClientRect().bottom ?? 0) > 28);
+    const footer = document.querySelector('.footer-transition');
+    const onScroll = () => {
+      const footerBounds = footer?.getBoundingClientRect();
+      const overFooter = !!footerBounds && footerBounds.top <= 28 && footerBounds.bottom > 28;
+      setOverHero(overFooter || (hero?.getBoundingClientRect().bottom ?? 0) > 28);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);

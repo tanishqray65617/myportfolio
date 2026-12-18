@@ -42,7 +42,7 @@ export function ResearchSection({ featured = false }: { featured?: boolean }) {
       id="research"
       ref={sectionRef}
       aria-label="Research showcase"
-      className="border-t border-[var(--color-paper-rule)] bg-[var(--color-ink)] px-[var(--gutter)] py-[clamp(5rem,12vh,9rem)] text-[var(--color-paper-ink)]"
+      className="border-t border-[var(--color-paper-rule)] bg-[var(--color-linen)] px-[var(--gutter)] py-[clamp(5rem,12vh,9rem)] text-[var(--color-paper-ink)]"
     >
       {featured && <div className="mb-12 flex flex-wrap items-baseline justify-between gap-4">
         <h2

@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EASE_EDITORIAL } from './easings';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,15 +38,13 @@ export function createFooterAnimations({
   root,
   reducedMotion,
 }: FooterTimelineOptions): () => void {
-  const headingLines = root.querySelectorAll<HTMLElement>('[data-footer-heading-line]');
-  const actionItems = root.querySelectorAll<HTMLElement>('[data-footer-action]');
   const socialItems = root.querySelectorAll<HTMLElement>('[data-footer-social]');
   const wordmarkStage = root.querySelector<HTMLElement>('[data-footer-wordmark-stage]');
   const letters = root.querySelectorAll<HTMLElement>('[data-footer-letter]');
   const metaRow = root.querySelector<HTMLElement>('[data-footer-meta]');
 
   if (reducedMotion) {
-    gsap.set([headingLines, actionItems, socialItems, letters, metaRow], {
+    gsap.set([socialItems, letters, metaRow], {
       yPercent: 0,
       y: 0,
       opacity: 1,
@@ -56,8 +53,6 @@ export function createFooterAnimations({
   }
 
   // Initial states
-  gsap.set(headingLines, { yPercent: 112, opacity: 0.001 });
-  gsap.set(actionItems, { y: 14, opacity: 0 });
   gsap.set(socialItems, { y: 12, opacity: 0 });
   if (metaRow) {
     gsap.set(metaRow, { opacity: 0, y: 8 });
@@ -68,46 +63,18 @@ export function createFooterAnimations({
     gsap.set(letter, { yPercent: spec.yPercent });
   });
 
-  // 1. Upper contact heading, pill buttons, and social links reveal
-  const upperTl = gsap.timeline({
+  const upperTl = gsap.to(socialItems, {
+    y: 0,
+    opacity: 1,
+    duration: 0.55,
+    stagger: 0.06,
+    ease: 'power3.out',
     scrollTrigger: {
       trigger: root,
       start: 'top 76%',
-      end: 'top 35%',
       toggleActions: 'play none none reverse',
     },
   });
-
-  upperTl
-    .to(headingLines, {
-      yPercent: 0,
-      opacity: 1,
-      duration: 0.85,
-      stagger: 0.09,
-      ease: EASE_EDITORIAL,
-    })
-    .to(
-      actionItems,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power3.out',
-      },
-      '-=0.52'
-    )
-    .to(
-      socialItems,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: 'power3.out',
-      },
-      '-=0.48'
-    );
 
   // 2. Scrubbed wordmark rise from fixed horizontal clipping boundary + metadata
   const wordmarkTl = gsap.timeline({
