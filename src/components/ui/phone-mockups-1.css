@@ -1,0 +1,40 @@
+.phone-carousel {
+  --phone-width: clamp(8rem, 24vw, 17rem);
+  width: 100%;
+}
+.phone-carousel__stage {
+  position: relative;
+  height: calc(var(--phone-width) * 2.39);
+  overflow: clip;
+}
+.phone-carousel__device {
+  position: absolute;
+  top: .4rem;
+  left: 50%;
+  width: var(--phone-width);
+  margin: 0;
+  padding: clamp(.28rem, .6vw, .55rem);
+  border: 1px solid #88837a;
+  border-radius: clamp(1rem, 3vw, 2rem);
+  background: #242321;
+  opacity: 0;
+  transform: translateX(-50%) scale(.8);
+  transition: transform 650ms cubic-bezier(.22,.75,.25,1), opacity 450ms ease;
+}
+.phone-carousel__device[data-position="0"] { z-index: 2; opacity: 1; transform: translateX(-50%); }
+.phone-carousel__device[data-position="1"] { z-index: 1; opacity: .49; transform: translateX(13%) scale(.86); }
+.phone-carousel__device[data-position="2"] { z-index: 1; opacity: .49; transform: translateX(-113%) scale(.86); }
+.phone-carousel__device img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 20;
+  object-fit: contain;
+  border-radius: clamp(.75rem, 2.5vw, 1.55rem);
+  background: #f8f7f2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-carousel__device { transition: none; }
+}
+
+.phone-carousel { --phone-width: clamp(9rem, 27vw, 21rem); touch-action: pan-y pinch-zoom; }
+.phone-carousel__device { cursor: pointer; }
