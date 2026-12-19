@@ -24,10 +24,13 @@ export function Navigation({ page }: { page: SitePage }) {
   useEffect(() => {
     const hero = page.kind === 'home' ? document.querySelector('.intro') : null;
     const footer = document.querySelector('.footer-transition');
+    const highlights = page.kind === 'project' ? document.querySelector('.project-highlights') : null;
     const onScroll = () => {
+      const bounds = highlights?.getBoundingClientRect();
+      const overHighlights = !!bounds && bounds.top <= 28 && bounds.bottom > 28;
       const footerBounds = footer?.getBoundingClientRect();
       const overFooter = !!footerBounds && footerBounds.top <= 28 && footerBounds.bottom > 28;
-      setOverHero(overFooter || (hero?.getBoundingClientRect().bottom ?? 0) > 28);
+      setOverHero(overHighlights || overFooter || (hero?.getBoundingClientRect().bottom ?? 0) > 28);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

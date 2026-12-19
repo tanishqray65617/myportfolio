@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 3.5rem;
+  background: transparent;
   padding-inline: var(--gutter);
   color: var(--color-ink);
 }
