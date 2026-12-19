@@ -133,3 +133,6 @@
     text-align: end;
   }
 }
+
+.portfolio-main--interior:has(> .work-detail),
+.work-detail { background: var(--color-linen); color: var(--color-paper-ink); }

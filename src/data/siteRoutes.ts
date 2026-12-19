@@ -11,7 +11,8 @@ export const SITE_NAV = [
 export const [ABOUT, ARCHIVE, WRITING, COMMUNITY, CONTACT] = SITE_NAV;
 
 export const projectPath = (id: string) => `/work/${id}/`;
-export const articlePath = (id: string) => `/blog/${id}/`;
+const researchPath = (id: string) => `/blog/${id}/`;
+export const articlePath = (id: string) => id === 'marrow-research' ? projectPath('marrow') : researchPath(id);
 
 export const SITE_PAGES = [
   { path: '/', title: 'Tanishq Ray — AI & Data Science', kind: 'home' },
@@ -24,7 +25,7 @@ export const SITE_PAGES = [
     path: projectPath(item.id), title: item.title, kind: 'project' as const, item,
   })),
   ...RESEARCH_DATA.map((item) => ({
-    path: articlePath(item.id), title: item.title, kind: 'article' as const, item,
+    path: researchPath(item.id), title: item.title, kind: 'article' as const, item,
   })),
 ] as const;
 

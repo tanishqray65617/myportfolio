@@ -1,13 +1,19 @@
+import strangerThingsMacbook from '../assets/stranger-things-macbook.png';
+import './StrangerThingsHero.css';
+import { MarrowCaseStudy } from '../sections/MarrowCaseStudy';
+import { ProjectHighlights } from '../components/ui/ProjectHighlights';
+import { EnRouteCaseStudy, EnRouteHero } from '../sections/EnRouteCaseStudy';
 import { SelectedWork } from '../sections/SelectedWork';
 import type { ReactNode } from 'react';
 import { Hero } from '../components/Preloader/Hero';
-import { PROJECTS_DATA, RESEARCH_DATA, type ProjectItem, type ResearchItem } from '../data/portfolio';
+import { RESEARCH_DATA, type ProjectItem, type ResearchItem } from '../data/portfolio';
 import { ARCHIVE, COMMUNITY, CONTACT, WRITING, articlePath, projectPath, type SitePage } from '../data/siteRoutes';
 import { AboutSection } from '../sections/AboutSection';
 import { ExperienceSection } from '../sections/ExperienceSection';
 import { HomeStatement } from '../sections/HomeStatement';
 import { InterestsContactSection } from '../sections/InterestsContactSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
+import { ResearchIndex } from '../sections/ResearchIndex';
 import { ResearchSection } from '../sections/ResearchSection';
 import { SkillsAchievementsSection } from '../sections/SkillsAchievementsSection';
 import './PortfolioPages.css';
@@ -44,29 +50,34 @@ function DetailBody({ summary, tags, liveUrl, githubUrl }: {
 }
 
 function ProjectPage({ project }: { project: ProjectItem }) {
-  const index = PROJECTS_DATA.indexOf(project);
-  const previous = PROJECTS_DATA.at(index - 1)!;
-  const next = PROJECTS_DATA[(index + 1) % PROJECTS_DATA.length];
+  if (project.id === 'marrow') return <MarrowCaseStudy />;
+  if (project.id === 'stranger-things') {
+    return (
+      <section className="stranger-things-hero" aria-labelledby="stranger-things-title">
+        <div className="stranger-things-hero__copy">
+          <h1 id="stranger-things-title">{project.title}</h1>
+          <p>No individual work page needed - feel it live!</p>
+          <a className="page-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            Visit the site ↗<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <a className="stranger-things-hero__preview" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit Stranger Things: The Game (opens in a new tab)">
+          <img src={strangerThingsMacbook} alt="Stranger Things: The Game website on a MacBook" fetchPriority="high" />
+        </a>
+      </section>
+    );
+  }
   const note = RESEARCH_DATA.find((item) => item.projectId === project.id);
 
   return (
-    <article>
-      <PageHeader title={project.title}>
+    <article className="work-detail">
+      {project.id === 'enroute' ? <EnRouteHero /> : <PageHeader title={project.title}>
         <a className="page-link" href={ARCHIVE.path}>← Work archive</a>
-        <p className="page-meta">{project.context} · {project.period} · {project.category}</p>
-      </PageHeader>
-      <DetailBody summary={project.summary} tags={project.tech} liveUrl={project.liveUrl} githubUrl={project.githubUrl} />
+        <p className="page-meta">{[project.context, project.period, project.category].filter(Boolean).join(' · ')}</p>
+      </PageHeader>}
+      {project.id === 'enroute' && <EnRouteCaseStudy />}
+      <ProjectHighlights project={project} />
       {note && <div className="page-content"><a className="page-link" href={articlePath(note.id)}>Read the research note ↗</a></div>}
-      <nav className="page-content page-neighbors" aria-label="More projects">
-        <a href={projectPath(previous.id)}>
-          <span className="page-meta">← Previous project</span>
-          <span>{previous.title}</span>
-        </a>
-        <a href={projectPath(next.id)}>
-          <span className="page-meta">Next project →</span>
-          <span>{next.title}</span>
-        </a>
-      </nav>
     </article>
   );
 }
@@ -102,7 +113,7 @@ export function PortfolioPage({ page, replayKey }: { page: SitePage; replayKey: 
           <Hero replayKey={replayKey} />
           <HomeStatement />
           <SelectedWork />
-          <ResearchSection featured />
+          <ResearchIndex />
         </>
       );
     case 'about':
@@ -125,6 +136,7 @@ export function PortfolioPage({ page, replayKey }: { page: SitePage; replayKey: 
     case 'writing':
       return <><PageHeader title={page.title} /><ResearchSection /></>;
     case 'article':
+      if (page.item.id === 'marrow-research') return <MarrowCaseStudy />;
       return <ArticlePage item={page.item} />;
     case 'community':
       return (
