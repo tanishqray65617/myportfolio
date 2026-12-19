@@ -1,0 +1,27 @@
+.stranger-things-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 4rem);
+  min-height: 85svh;
+  padding: clamp(5rem, 10vw, 8rem) var(--gutter) clamp(3rem, 6vw, 6rem);
+  background: radial-gradient(ellipse at 81% 55%, #bd7750 0%, #d9ad89 28%, transparent 66%), var(--color-linen);
+  color: var(--color-paper-ink);
+}
+.stranger-things-hero h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 5.2vw, 7rem);
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+.stranger-things-hero__copy p { margin: 1.25rem 0; font-size: clamp(1rem, 1.5vw, 1.35rem); }
+.stranger-things-hero__preview { display: block; min-width: 0; }
+.stranger-things-hero__preview img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .stranger-things-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    background: radial-gradient(ellipse at 74% 83%, #d9ad89 0%, transparent 64%), var(--color-linen);
+  }
+}
