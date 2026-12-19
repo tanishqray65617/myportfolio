@@ -129,32 +129,8 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: 'enroute',
-    index: '01',
-    title: 'EnRoute',
-    category: 'FULL-STACK',
-    period: 'Aug 2026 – Oct 2026',
-    context: 'NMIMS Indore',
-    summary:
-      'Real-time Android campus bus tracking system supporting dedicated hardware GPS devices and phone-based tracking with live locations, speed, routes, and arrival timings.',
-    tech: ['Android SDK', 'Java', 'GPS Telemetry'],
-  },
-  {
-    id: 'hrcrm',
-    index: '02',
-    title: 'HRCRM',
-    category: 'FULL-STACK',
-    period: 'May 2026 – Jul 2026',
-    context: 'Eway IT Solutions',
-    summary:
-      'Centralized recruitment and workforce management platform with role-based dashboards, secure document storage, and RBAC.',
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Zustand', 'Supabase', 'PostgreSQL'],
-    liveUrl: 'https://hrcrm-orcin.vercel.app/',
-    githubUrl: 'https://github.com/tanishqray65617/HRCRM',
-  },
-  {
     id: 'marrow',
-    index: '03',
+    index: '01',
     title: 'Marrow',
     category: 'AI / ML',
     period: 'Mar 2026 – Apr 2026',
@@ -167,8 +143,42 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'https://github.com/tanishqray65617/Musco-skeletal-radiograph-detection-using-DenseNet121',
   },
   {
-    id: 'urus',
+    id: 'orion',
+    index: '02',
+    title: 'Orion — AEO, SEO & Content Generation Workflow Dashboard',
+    category: 'FULL-STACK',
+    period: '',
+    context: '',
+    summary: 'A dashboard for AEO, SEO, and content generation workflows.',
+    tech: [],
+  },
+  {
+    id: 'enroute',
+    index: '03',
+    title: 'EnRoute',
+    category: 'FULL-STACK',
+    period: 'Aug 2026 – Oct 2026',
+    context: 'NMIMS Indore',
+    summary:
+      'Real-time Android campus bus tracking system supporting dedicated hardware GPS devices and phone-based tracking with live locations, speed, routes, and arrival timings.',
+    tech: ['Android SDK', 'Java', 'GPS Telemetry'],
+  },
+  {
+    id: 'hrcrm',
     index: '04',
+    title: 'HRCRM',
+    category: 'FULL-STACK',
+    period: 'May 2026 – Jul 2026',
+    context: 'Eway IT Solutions',
+    summary:
+      'Centralized recruitment and workforce management platform with role-based dashboards, secure document storage, and RBAC.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Zustand', 'Supabase', 'PostgreSQL'],
+    liveUrl: 'https://hrcrm-orcin.vercel.app/',
+    githubUrl: 'https://github.com/tanishqray65617/HRCRM',
+  },
+  {
+    id: 'urus',
+    index: '05',
     title: 'URUS — Energy Marketplace',
     category: 'FULL-STACK',
     period: 'Mar 2026',
@@ -176,18 +186,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     summary:
       'Decentralized peer-to-peer renewable energy marketplace with biometric verification (Aadhaar + facial recognition), real-time exchange, and investor analytics.',
     tech: ['React', 'Node.js', 'Express', 'Supabase', 'face-api.js'],
-  },
-  {
-    id: 'rakme',
-    index: '05',
-    title: 'Rakme Marine',
-    category: 'WEB',
-    period: 'Feb 2026 – Mar 2026',
-    context: 'Client Project',
-    summary:
-      'Official web presence for Rakme Engineering & Marine, an ISO-certified marine equipment manufacturer, including domain and Search Console deployment.',
-    tech: ['Web Engineering', 'SEO', 'Deployment'],
-    liveUrl: 'https://www.rakmemarine.com/',
   },
   {
     id: 'stranger-things',
@@ -202,29 +200,37 @@ export const PROJECTS_DATA: ProjectItem[] = [
     liveUrl: 'https://stranger-things-omega-rose.vercel.app/',
   },
   {
-    id: 'resource-hub',
+    id: 'aerion',
     index: '07',
-    title: 'Resource Hub',
+    title: 'Aerion — Lead Generation n8n Workflow',
     category: 'FULL-STACK',
-    period: 'Jan 2025 – Sep 2025',
-    context: 'NMIMS Indore',
-    summary:
-      'Full-stack academic resource platform with user dashboards, upload workflows, and responsive search.',
-    tech: ['React', 'Tailwind CSS', 'Supabase'],
-    liveUrl: 'https://elegant-speculoos-e185a9.netlify.app/',
+    period: '',
+    context: '',
+    summary: 'A lead generation workflow built with n8n.',
+    tech: ['n8n'],
   },
   {
-    id: 'cmeujjain',
+    id: 'clearspeak',
     index: '08',
-    title: 'CMEUJJAIN',
-    category: 'WEB',
-    period: 'Apr 2025 – Jun 2025',
-    context: 'Client Project',
-    summary:
-      'Institutional web platform for CMEUJJAIN, preparing students for RMS, Sainik School, and RIMC competitive examinations.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    liveUrl: 'https://cmeujjain.in/',
+    title: 'ClearSpeak',
+    category: 'AI / ML',
+    period: '',
+    context: '',
+    summary: 'A multilingual speech assistant for Deaf and hard-of-hearing users.',
+    tech: [],
   },
+];
+
+export const EXPLORE_PROJECTS: { title: string; liveUrl?: string }[] = [
+  { title: 'Atmograph' },
+  { title: 'Ecotwin' },
+  { title: 'ResourceHub', liveUrl: 'https://elegant-speculoos-e185a9.netlify.app/' },
+  { title: 'CMEUJJAIN', liveUrl: 'https://cmeujjain.in/' },
+  { title: 'RakmeMarine', liveUrl: 'https://www.rakmemarine.com/' },
+  { title: 'GoldenScan' },
+  { title: 'Hitnext2026' },
+  { title: 'VanNetra FRA Atlas' },
+  { title: 'YT Automation Clipper' },
 ];
 
 export const RESEARCH_DATA: ResearchItem[] = [
@@ -233,7 +239,7 @@ export const RESEARCH_DATA: ResearchItem[] = [
     index: 'R—01',
     title: 'Musculoskeletal Radiograph Fracture Detection',
     domain: 'Medical Imaging · Deep Learning',
-    status: 'Submitted to IEEE Conference',
+    status: 'Presented at ADCIS 2026 · Accepted for Springer proceedings',
     summary:
       'Evaluated DenseNet121 convolutional architectures for automated bone fracture classification across musculoskeletal X-ray datasets, paired with an accessible web diagnostic interface.',
     architecture: ['DenseNet121', 'TensorFlow / Keras', 'Transfer Learning', 'Grad-CAM'],
@@ -251,6 +257,15 @@ export const RESEARCH_DATA: ResearchItem[] = [
     summary:
       'AI-powered government claims management system combining satellite/geospatial imagery analysis with a structured decision support system to digitally verify and manage land claims.',
     architecture: ['Geospatial Imagery', 'Decision Support System', 'Python', 'AI Verification'],
+  },
+  {
+    id: 'clearspeak',
+    index: 'R—03',
+    title: 'ClearSpeak — Multilingual Speech Assistant',
+    domain: 'Accessibility · Speech Assistance',
+    status: 'Research Project',
+    summary: 'A multilingual speech assistant for Deaf and hard-of-hearing people.',
+    architecture: [],
   },
 ];
 

@@ -11,16 +11,16 @@ import './SelectedWork.css';
 const count = projects.length;
 const number = (n: number) => String(n + 1).padStart(2, '0');
 
-// Temporary monochrome project marks, in archive order.
+// Temporary monochrome project marks, in featured order.
 const marks = [
+  Array.from({length:9}, (_,i) => <ellipse key={i} cx="50" cy="50" rx="39" ry="14" transform={`rotate(${i*20} 50 50)`} fill="none" stroke="currentColor" strokeWidth="2"/>),
+  <text key="O" x="50" y="69" textAnchor="middle" fontSize="55" fill="currentColor">O</text>,
   <path key="M20 " d="M20 70 50 20H80L50 70H80" stroke="currentColor" strokeWidth="12" fill="none"/>,
   <path key="M12 " d="M12 18H42V41H58V18H88V82H58V59H42V82H12Z"/>,
-  Array.from({length:9}, (_,i) => <ellipse key={i} cx="50" cy="50" rx="39" ry="14" transform={`rotate(${i*20} 50 50)`} fill="none" stroke="currentColor" strokeWidth="2"/>),
   <path key="M14 " d="M14 15H43V64H57V15H86V52A36 36 0 0 1 14 52Z"/>,
-  [20,38,56,74].map(y => <path key={y} d={`M8 ${y}q21 -15 42 0t42 0`} stroke="currentColor" strokeWidth="9" fill="none"/>),
   <path key="M50 " d="M50 3 61 39 97 50 61 61 50 97 39 61 3 50 39 39Z"/>,
-  [0,1,2].map(i => <path key={i} transform={`translate(0 ${i*18})`} d="M5 30 50 8 95 30 50 52Z" stroke="currentColor" strokeWidth="4" fill="none"/>),
-  <path key="M85 " d="M85 25A42 42 0 1 0 85 75L62 59A15 15 0 1 1 62 41Z"/>,
+  <text key="A" x="50" y="69" textAnchor="middle" fontSize="55" fill="currentColor">A</text>,
+  <text key="C" x="50" y="69" textAnchor="middle" fontSize="55" fill="currentColor">C</text>,
 ];
 
 export function SelectedWork() {
@@ -65,7 +65,7 @@ export function SelectedWork() {
             {projects.map((item, i) => (
               <div key={item.id} className="showcase__slide" inert={active !== i}>
                 <p>{item.summary}</p>
-                <ul aria-label="Tech stack">{item.tech.map(t => <li key={t}>{t}</li>)}</ul>
+                {item.tech.length > 0 && <ul aria-label="Tech stack">{item.tech.map(t => <li key={t}>{t}</li>)}</ul>}
               </div>
             ))}
           </div>
