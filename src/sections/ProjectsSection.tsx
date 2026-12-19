@@ -1,7 +1,7 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { PROJECTS_DATA, type ProjectItem } from '../data/portfolio';
+import { EXPLORE_PROJECTS, PROJECTS_DATA, type ProjectItem } from '../data/portfolio';
 import { projectPath } from '../data/siteRoutes';
 
 import './ProjectsSection.css';
@@ -55,7 +55,15 @@ export function ProjectsSection() {
             <article key={project.id} className="work-index__entry">
               <div className="work-index__row">
                 <span className="work-index__number" aria-hidden="true">{project.index}</span>
-                <h2><a className="work-index__name" href={projectPath(project.id)}>{project.title}</a></h2>
+                <h2>
+                  {project.id === 'stranger-things' ? (
+                    <a className="work-index__name" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      {project.title} ↗<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <a className="work-index__name" href={projectPath(project.id)}>{project.title}</a>
+                  )}
+                </h2>
                 <span className="work-index__category">{project.category}</span>
                 <button
                   type="button"
@@ -72,7 +80,7 @@ export function ProjectsSection() {
               <div id={panelId} className="work-index__panel" hidden={!isOpen}>
                 <div>
                   <p className="work-index__summary">{project.summary}</p>
-                  <p className="work-index__context">{project.context} · {project.period}</p>
+                  {(project.context || project.period) && <p className="work-index__context">{[project.context, project.period].filter(Boolean).join(' · ')}</p>}
                 </div>
                 <div className="work-index__details">
                   {project.tech.length > 0 && (
@@ -100,6 +108,20 @@ export function ProjectsSection() {
           );
         })}
       </div>
+      <section className="work-index__explore" aria-labelledby="explore-projects-title">
+        <h2 id="explore-projects-title">Explore more by Tanishq</h2>
+        <ul role="list">
+          {EXPLORE_PROJECTS.map(({ title, liveUrl }) => (
+            <li key={title}>
+              {liveUrl ? (
+                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  {title} ↗<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : title}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

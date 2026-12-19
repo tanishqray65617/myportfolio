@@ -191,3 +191,15 @@
     padding-inline-end: 0;
   }
 }
+.work-index__explore { margin-top: clamp(4rem, 9vw, 8rem); }
+.work-index__explore h2 { font-size: clamp(1.8rem, 4vw, 4rem); letter-spacing: -.055em; margin: 0 0 1.5rem; }
+.work-index__explore ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 clamp(1rem, 4vw, 4rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.work-index__explore li { padding: .9rem 0; border-top: 1px solid var(--color-paper-rule); }
+.work-index__explore a { text-underline-offset: .2em; }
