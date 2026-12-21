@@ -164,21 +164,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     tech: ['Android SDK', 'Java', 'GPS Telemetry'],
   },
   {
-    id: 'hrcrm',
-    index: '04',
-    title: 'HRCRM',
-    category: 'FULL-STACK',
-    period: 'May 2026 – Jul 2026',
-    context: 'Eway IT Solutions',
-    summary:
-      'Centralized recruitment and workforce management platform with role-based dashboards, secure document storage, and RBAC.',
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Zustand', 'Supabase', 'PostgreSQL'],
-    liveUrl: 'https://hrcrm-orcin.vercel.app/',
-    githubUrl: 'https://github.com/tanishqray65617/HRCRM',
-  },
-  {
     id: 'urus',
-    index: '05',
+    index: '04',
     title: 'URUS — Energy Marketplace',
     category: 'FULL-STACK',
     period: 'Mar 2026',
@@ -189,7 +176,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'stranger-things',
-    index: '06',
+    index: '05',
     title: 'Stranger Things: The Game',
     category: 'WEB',
     period: 'Feb 2026',
@@ -201,7 +188,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'aerion',
-    index: '07',
+    index: '06',
     title: 'Aerion — Lead Generation n8n Workflow',
     category: 'FULL-STACK',
     period: '',
@@ -211,7 +198,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'clearspeak',
-    index: '08',
+    index: '07',
     title: 'ClearSpeak',
     category: 'AI / ML',
     period: '',
@@ -222,6 +209,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
 ];
 
 export const EXPLORE_PROJECTS: { title: string; liveUrl?: string }[] = [
+  { title: 'HRCRM', liveUrl: 'https://hrcrm-orcin.vercel.app/' },
   { title: 'Atmograph' },
   { title: 'Ecotwin' },
   { title: 'ResourceHub', liveUrl: 'https://elegant-speculoos-e185a9.netlify.app/' },
@@ -249,21 +237,11 @@ export const RESEARCH_DATA: ResearchItem[] = [
       'https://github.com/tanishqray65617/Musco-skeletal-radiograph-detection-using-DenseNet121',
   },
   {
-    id: 'fra-atlas',
-    index: 'R—02',
-    title: 'FRA Atlas — Geospatial Claims Decision Support',
-    domain: 'Geospatial Intelligence · Public Systems',
-    status: 'Applied Research System',
-    summary:
-      'AI-powered government claims management system combining satellite/geospatial imagery analysis with a structured decision support system to digitally verify and manage land claims.',
-    architecture: ['Geospatial Imagery', 'Decision Support System', 'Python', 'AI Verification'],
-  },
-  {
     id: 'clearspeak',
-    index: 'R—03',
+    index: 'R—02',
     title: 'ClearSpeak — Multilingual Speech Assistant',
     domain: 'Accessibility · Speech Assistance',
-    status: 'Research Project',
+    status: 'Research in progress',
     summary: 'A multilingual speech assistant for Deaf and hard-of-hearing people.',
     architecture: [],
   },

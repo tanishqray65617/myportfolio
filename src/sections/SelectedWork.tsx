@@ -16,7 +16,6 @@ const marks = [
   Array.from({length:9}, (_,i) => <ellipse key={i} cx="50" cy="50" rx="39" ry="14" transform={`rotate(${i*20} 50 50)`} fill="none" stroke="currentColor" strokeWidth="2"/>),
   <text key="O" x="50" y="69" textAnchor="middle" fontSize="55" fill="currentColor">O</text>,
   <path key="M20 " d="M20 70 50 20H80L50 70H80" stroke="currentColor" strokeWidth="12" fill="none"/>,
-  <path key="M12 " d="M12 18H42V41H58V18H88V82H58V59H42V82H12Z"/>,
   <path key="M14 " d="M14 15H43V64H57V15H86V52A36 36 0 0 1 14 52Z"/>,
   <path key="M50 " d="M50 3 61 39 97 50 61 61 50 97 39 61 3 50 39 39Z"/>,
   <text key="A" x="50" y="69" textAnchor="middle" fontSize="55" fill="currentColor">A</text>,

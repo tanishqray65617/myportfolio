@@ -1,0 +1,45 @@
+.urus-conversation__stage {
+  display: grid;
+  align-content: center;
+  min-height: 80svh;
+  padding: clamp(3rem, 8vh, 6rem) var(--gutter);
+}
+.urus-conversation__messages {
+  display: grid;
+  gap: clamp(.65rem, 2vh, 1.35rem);
+  width: min(100%, 58rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.urus-message {
+  justify-self: start;
+  max-width: min(88%, 32rem);
+  padding: clamp(.65rem, 2vw, 1.25rem);
+  border-radius: .7rem .7rem .7rem 0;
+  background: #dce4cd;
+  color: #20271b;
+}
+.urus-message:nth-child(2) {
+  justify-self: end;
+  border-radius: .7rem .7rem 0 .7rem;
+  background: #dce5ef;
+  color: #172639;
+}
+.urus-message__speaker { font: .72rem/1.3 var(--font-mono); }
+.urus-message p { margin: .35rem 0 0; font-size: clamp(1rem, 2vw, 1.4rem); line-height: 1.3; }
+.urus-conversation__closing {
+  margin: clamp(1.1rem, 4vh, 2.5rem) auto 0;
+  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+}
+.urus-conversation__closing p { margin: 0 0 .3rem; }
+.urus-conversation__closing strong { font-size: clamp(1.35rem, 3vw, 2.25rem); letter-spacing: -.035em; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  .urus-conversation { min-height: 765svh; }
+  .urus-conversation__stage { position: sticky; top: 0; min-height: 100svh; overflow: clip; }
+}
+
+.urus-conversation__word { display: inline-block; line-height: 1; letter-spacing: -.06em; }
+
+.urus-conversation__word-anchor { display: inline-block; line-height: 1; }

@@ -12,7 +12,11 @@ export const [ABOUT, ARCHIVE, WRITING, COMMUNITY, CONTACT] = SITE_NAV;
 
 export const projectPath = (id: string) => `/work/${id}/`;
 const researchPath = (id: string) => `/blog/${id}/`;
-export const articlePath = (id: string) => id === 'marrow-research' ? projectPath('marrow') : researchPath(id);
+export const articlePath = (id: string) => {
+  if (id === 'marrow-research') return projectPath('marrow');
+  if (id === 'clearspeak') return projectPath('clearspeak');
+  return researchPath(id);
+};
 
 export const SITE_PAGES = [
   { path: '/', title: 'Tanishq Ray — AI & Data Science', kind: 'home' },

@@ -23,6 +23,11 @@ export function Navigation({ page }: { page: SitePage }) {
 
   useEffect(() => {
     const hero = page.kind === 'home' ? document.querySelector('.intro') : null;
+    const darkProjectHero = document.querySelector('.clearspeak-hero, .aerion-hero');
+    const orionHero = document.querySelector('.orion-hero-track');
+    const orionPipeline = document.querySelector('.orion-pipeline-track');
+    const openingMotion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 541px)');
+    const urusFuture = document.querySelector('.urus-future');
     const footer = document.querySelector('.footer-transition');
     const highlights = page.kind === 'project' ? document.querySelector('.project-highlights') : null;
     const onScroll = () => {
@@ -30,14 +35,25 @@ export function Navigation({ page }: { page: SitePage }) {
       const overHighlights = !!bounds && bounds.top <= 28 && bounds.bottom > 28;
       const footerBounds = footer?.getBoundingClientRect();
       const overFooter = !!footerBounds && footerBounds.top <= 28 && footerBounds.bottom > 28;
-      setOverHero(overHighlights || overFooter || (hero?.getBoundingClientRect().bottom ?? 0) > 28);
+      const orionBounds = orionHero?.getBoundingClientRect();
+      const pipelineBounds = orionPipeline?.getBoundingClientRect();
+      const overOrionOpening = openingMotion.matches && !!orionBounds &&
+        orionBounds.top <= 28 && -orionBounds.top < (orionBounds.height - window.innerHeight) * .62;
+      const overOrionPipeline = !!pipelineBounds && pipelineBounds.top <= 28 && pipelineBounds.bottom > 28;
+      const darkProjectBounds = darkProjectHero?.getBoundingClientRect();
+      const overDarkProjectHero = !!darkProjectBounds && darkProjectBounds.top <= 28 && darkProjectBounds.bottom > 28;
+      const futureBounds = urusFuture?.getBoundingClientRect();
+      const overUrusFuture = !!futureBounds && futureBounds.top <= 28 && futureBounds.bottom > 28;
+      setOverHero(overUrusFuture || overDarkProjectHero || overOrionOpening || overOrionPipeline || overHighlights || overFooter || (hero?.getBoundingClientRect().bottom ?? 0) > 28);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    openingMotion.addEventListener('change', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      openingMotion.removeEventListener('change', onScroll);
     };
   }, [page.kind]);
 

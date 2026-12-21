@@ -1,3 +1,4 @@
+import { UrusFuture } from './sections/UrusFuture';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { getLenisInstance } from './animations/scroll';
 import { Footer } from './components/Footer/Footer';
@@ -74,6 +75,7 @@ export function App() {
         <Navigation page={page} />
         <main id="main" tabIndex={-1} className={page.kind === 'home' ? undefined : 'portfolio-main--interior'}>
           <PortfolioPage page={page} replayKey={replayKey} />
+          {page.kind === 'project' && page.item.id === 'urus' && <UrusFuture />}
         </main>
         <Footer />
       </div>

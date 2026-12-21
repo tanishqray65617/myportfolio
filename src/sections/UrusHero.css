@@ -1,0 +1,39 @@
+.portfolio-main--interior:has(.urus-hero-track) { padding-top: 0; }
+
+.urus-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 5rem var(--gutter) 3rem;
+  overflow: clip;
+  isolation: isolate;
+}
+.urus-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.urus-cutout { position: absolute; display: block; height: auto; }
+.urus-cutout--wind { width: min(24vw, 43svh); left: 2%; top: 18%; }
+.urus-cutout--array { width: min(25vw, 39svh); right: 3%; top: 13%; }
+.urus-cutout--panel { width: min(20vw, 32svh); left: 10%; bottom: 6%; }
+.urus-cutout--battery { width: min(16vw, 27svh); right: 7%; bottom: 8%; }
+
+.urus-hero__copy { width: min(48vw, 42rem); text-align: center; }
+.urus-hero h1 {
+  margin: 0;
+  font: 500 clamp(5rem, 17vw, 16rem)/.88 var(--font-grotesk);
+  letter-spacing: -.08em;
+}
+.urus-hero__letter { display: inline-block; }
+.urus-hero__subtitle { max-width: 27ch; margin: 1rem auto .75rem; font-size: clamp(1rem, 2vw, 1.8rem); line-height: 1.15; }
+.urus-hero .page-meta { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .urus-hero-track { min-height: 285svh; }
+  .urus-hero { position: sticky; top: 0; }
+}
+@media (max-width: 760px) {
+  .urus-cutout--wind { width: min(33vw, 28svh); left: 3%; top: 13%; }
+  .urus-cutout--array { width: min(41vw, 31svh); right: 4%; top: 15%; }
+  .urus-cutout--panel { width: min(33vw, 25svh); left: 7%; bottom: 6%; }
+  .urus-cutout--battery { width: min(30vw, 24svh); right: 7%; bottom: 8%; }
+  .urus-hero__copy { width: min(74vw, 24rem); }
+}

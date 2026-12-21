@@ -1,0 +1,39 @@
+.portfolio-main--interior:has(> .aerion-hero) { padding-top: 0; }
+.aerion-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(5rem, 9vw, 9rem) var(--gutter) clamp(3rem, 7vw, 7rem);
+  overflow: clip;
+  background: var(--color-void);
+  color: var(--color-ink);
+}
+.aerion-hero__background {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: -1;
+  pointer-events: none;
+}
+.aerion-hero__background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-void), transparent 30%);
+}
+.aerion-hero h1 {
+  margin: .23em 0 .15em;
+  font-size: clamp(4rem, 12vw, 12rem);
+  line-height: .85;
+  letter-spacing: -.08em;
+}
+.aerion-hero__copy p { max-width: 26ch; font-size: clamp(1.2rem, 2.4vw, 2.4rem); line-height: 1.12; }
+@media (max-width: 760px) {
+  .aerion-hero { align-items: start; }
+  .aerion-hero__background { inset: 42% 0 0 0; }
+  .aerion-hero__background::after { background: linear-gradient(var(--color-void), transparent 34%); }
+}
+body:has(.aerion-hero) .site-header { color: #fff; }
+body:has(.aerion-hero) .site-header__logo { filter: none; }
+.aerion-hero__copy .aerion-hero__status { margin: clamp(1.75rem, 4vw, 3.5rem) 0 0; font: .8rem/1.4 var(--font-mono); color: var(--color-ink-secondary); }

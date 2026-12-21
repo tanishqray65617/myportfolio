@@ -1,3 +1,8 @@
+import { UrusMarketplace } from '../sections/UrusMarketplace';
+import { UrusHero } from '../sections/UrusHero';
+import { AerionHero } from '../sections/AerionHero';
+import { ClearSpeakCaseStudy } from '../sections/ClearSpeakCaseStudy';
+import { OrionCaseStudy } from '../sections/OrionHero';
 import strangerThingsMacbook from '../assets/stranger-things-macbook.png';
 import './StrangerThingsHero.css';
 import { MarrowCaseStudy } from '../sections/MarrowCaseStudy';
@@ -51,6 +56,9 @@ function DetailBody({ summary, tags, liveUrl, githubUrl }: {
 
 function ProjectPage({ project }: { project: ProjectItem }) {
   if (project.id === 'marrow') return <MarrowCaseStudy />;
+  if (project.id === 'clearspeak') return <ClearSpeakCaseStudy />;
+  if (project.id === 'orion') return <OrionCaseStudy />;
+  if (project.id === 'aerion') return <AerionHero />;
   if (project.id === 'stranger-things') {
     return (
       <section className="stranger-things-hero" aria-labelledby="stranger-things-title">
@@ -71,12 +79,12 @@ function ProjectPage({ project }: { project: ProjectItem }) {
 
   return (
     <article className="work-detail">
-      {project.id === 'enroute' ? <EnRouteHero /> : <PageHeader title={project.title}>
+      {project.id === 'enroute' ? <EnRouteHero /> : project.id === 'urus' ? <UrusHero /> : <PageHeader title={project.title}>
         <a className="page-link" href={ARCHIVE.path}>← Work archive</a>
         <p className="page-meta">{[project.context, project.period, project.category].filter(Boolean).join(' · ')}</p>
       </PageHeader>}
       {project.id === 'enroute' && <EnRouteCaseStudy />}
-      <ProjectHighlights project={project} />
+      {project.id === 'urus' ? <UrusMarketplace /> : <ProjectHighlights project={project} />}
       {note && <div className="page-content"><a className="page-link" href={articlePath(note.id)}>Read the research note ↗</a></div>}
     </article>
   );
@@ -137,6 +145,7 @@ export function PortfolioPage({ page, replayKey }: { page: SitePage; replayKey: 
       return <><PageHeader title={page.title} /><ResearchSection /></>;
     case 'article':
       if (page.item.id === 'marrow-research') return <MarrowCaseStudy />;
+      if (page.item.id === 'clearspeak') return <ClearSpeakCaseStudy />;
       return <ArticlePage item={page.item} />;
     case 'community':
       return (
