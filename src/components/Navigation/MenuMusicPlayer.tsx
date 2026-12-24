@@ -1,25 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './MenuMusicPlayer.css';
 
 const track = '/music/tearfall-in-the-quiet-room.mp3';
-const storageKey = 'portfolio-background-music';
+const storageKey = 'portfolio-background-music-v2';
 
 function readPlayback() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? '{}');
     return {
       time: Number.isFinite(saved?.time) && saved.time >= 0 ? Number(saved.time) : 0,
-      playing: saved?.playing === true,
-      loop: saved?.loop !== false,
+      playing: saved?.playing !== false,
     };
   } catch {
-    return { time: 0, playing: false, loop: true };
+    return { time: 0, playing: true };
   }
 }
 
 function savePlayback(audio: HTMLAudioElement, playing: boolean) {
   try {
-    sessionStorage.setItem(storageKey, JSON.stringify({ time: audio.currentTime, playing, loop: audio.loop }));
+    sessionStorage.setItem(storageKey, JSON.stringify({ time: audio.currentTime, playing }));
   } catch {
     // Playback can still work without session storage.
   }
@@ -34,7 +33,6 @@ function formatTime(time: number) {
 export function MenuMusicPlayer({ menuOpen }: { menuOpen: boolean }) {
   const [initialPlayback] = useState(readPlayback);
   const [playing, setPlaying] = useState(false);
-  const [loop, setLoop] = useState(initialPlayback.loop);
   const [time, setTime] = useState(initialPlayback.time);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
@@ -45,15 +43,27 @@ export function MenuMusicPlayer({ menuOpen }: { menuOpen: boolean }) {
     const audio = audioRef.current;
     if (!audio) return;
 
-    function restorePlayback() {
-      if (!audio) return;
+    const removeGestureListeners = () => {
+      window.removeEventListener('click', retryOnGesture);
+      window.removeEventListener('keydown', retryOnGesture);
+    };
+
+    const restorePlayback = () => {
       const saved = readPlayback();
       wantsPlayback.current = saved.playing;
-      audio.loop = saved.loop;
-      setLoop(saved.loop);
       audio.currentTime = Number.isFinite(audio.duration) ? Math.min(saved.time, audio.duration) : saved.time;
       setTime(audio.currentTime);
-      if (saved.playing) void audio.play().catch(() => {});
+      if (saved.playing) {
+        window.addEventListener('click', retryOnGesture);
+        window.addEventListener('keydown', retryOnGesture);
+        void audio.play().catch(() => {});
+      }
+    };
+
+    function retryOnGesture(event: Event) {
+      if (!event.isTrusted || navigator.userActivation?.isActive === false) return;
+      removeGestureListeners();
+      if (audio?.paused && wantsPlayback.current) void audio.play().catch(() => {});
     }
 
     function handlePageShow(event: PageTransitionEvent) {
@@ -67,10 +77,13 @@ export function MenuMusicPlayer({ menuOpen }: { menuOpen: boolean }) {
     }
 
     audio.volume = 0.35;
+    audio.addEventListener('playing', removeGestureListeners);
     restorePlayback();
     window.addEventListener('pagehide', handlePageHide);
     window.addEventListener('pageshow', handlePageShow);
     return () => {
+      removeGestureListeners();
+      audio.removeEventListener('playing', removeGestureListeners);
       window.removeEventListener('pagehide', handlePageHide);
       window.removeEventListener('pageshow', handlePageShow);
     };
@@ -104,43 +117,24 @@ export function MenuMusicPlayer({ menuOpen }: { menuOpen: boolean }) {
         ref={audioRef}
         src={track}
         preload={menuOpen ? 'metadata' : 'none'}
-        loop={loop}
+        loop
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={({ currentTarget }) => setDuration(Number.isFinite(currentTarget.duration) ? currentTarget.duration : 0)}
         onTimeUpdate={({ currentTarget }) => setTime(currentTarget.currentTime)}
-        onEnded={({ currentTarget }) => {
-          wantsPlayback.current = false;
-          savePlayback(currentTarget, false);
-          setPlaying(false);
-        }}
       />
       <img className="menu-music__cover" src="/music/tearfall-cover.png" alt="" width={400} height={400}
         loading="lazy" decoding="async" data-playing={playing} />
-      <div className="menu-music__track">
-        <span className="menu-music__label">Background music</span>
-        <p>Tearfall in the Quiet Room</p>
-        <span className="menu-music__artist">Surprising Media</span>
-      </div>
-      <button className="menu-music__button menu-music__play" type="button"
+      <p className="menu-music__track">Tearfall in the Quiet Room</p>
+      <button className="menu-music__play" type="button"
         aria-label={playing ? 'Pause background music' : 'Play background music'} onClick={togglePlayback}>
         <span aria-hidden="true" data-playing={playing} />
       </button>
-      <button className="menu-music__button" type="button" aria-label="Loop background music" aria-pressed={loop}
-        onClick={() => {
-          const audio = audioRef.current;
-          if (!audio) return;
-          audio.loop = !audio.loop;
-          setLoop(audio.loop);
-          savePlayback(audio, wantsPlayback.current);
-        }}>
-        <span aria-hidden="true">↻</span>
-      </button>
       <div className="menu-music__timeline">
-        <span aria-hidden="true">{formatTime(time)}</span>
         <input type="range" min={0} max={duration || 1} step={0.1} value={Math.min(time, duration)}
           disabled={!duration} aria-label="Seek background music"
-          aria-valuetext={`${formatTime(time)} of ${formatTime(duration)}`}
+          aria-valuetext={formatTime(time)}
+          style={{ '--music-progress': `${duration ? Math.min(time / duration, 1) * 100 : 0}%` } as CSSProperties}
           onChange={(event) => {
             const audio = audioRef.current;
             if (!audio) return;
@@ -148,7 +142,7 @@ export function MenuMusicPlayer({ menuOpen }: { menuOpen: boolean }) {
             setTime(audio.currentTime);
             savePlayback(audio, wantsPlayback.current);
           }} />
-        <span aria-hidden="true">{formatTime(duration)}</span>
+        <span aria-hidden="true">{formatTime(time)}</span>
       </div>
       {error && <p className="menu-music__error" role="status">{error}</p>}
     </section>
