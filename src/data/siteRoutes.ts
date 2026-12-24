@@ -1,5 +1,7 @@
 import { PROJECTS_DATA, RESEARCH_DATA } from './portfolio.ts';
 
+export const SITE_NAME = 'by Tanishq';
+
 export const SITE_NAV = [
   { path: '/about/', label: 'About' },
   { path: '/work-archive/', label: 'Work archive' },
@@ -10,16 +12,24 @@ export const SITE_NAV = [
 
 export const [ABOUT, ARCHIVE, WRITING, COMMUNITY, CONTACT] = SITE_NAV;
 
+export const RESUME = { path: '/resumeTanishqRay.pdf', label: 'Resume' } as const;
+export const PRIMARY_MENU = [ABOUT, ARCHIVE, COMMUNITY, RESUME, CONTACT] as const;
+
 export const projectPath = (id: string) => `/work/${id}/`;
 const researchPath = (id: string) => `/blog/${id}/`;
+export const researchListingPath = (id: string) => `${WRITING.path}#${id}`;
+const researchDestinations: Readonly<Record<string, { projectId: string; section: string }>> = {
+  'marrow-research': { projectId: 'marrow', section: 'marrow-overview' },
+  clearspeak: { projectId: 'clearspeak', section: 'clearspeak-abstract' },
+};
+
 export const articlePath = (id: string) => {
-  if (id === 'marrow-research') return projectPath('marrow');
-  if (id === 'clearspeak') return projectPath('clearspeak');
-  return researchPath(id);
+  const destination = researchDestinations[id];
+  return destination ? `${projectPath(destination.projectId)}#${destination.section}` : researchPath(id);
 };
 
 export const SITE_PAGES = [
-  { path: '/', title: 'Tanishq Ray — AI & Data Science', kind: 'home' },
+  { path: '/', title: SITE_NAME, kind: 'home' },
   { path: ABOUT.path, title: 'About', kind: 'about' },
   { path: ARCHIVE.path, title: 'Work archive', kind: 'archive' },
   { path: WRITING.path, title: 'Research notes', kind: 'writing' },
@@ -42,14 +52,18 @@ export function findSitePage(pathname: string): SitePage {
 }
 
 export function siteTitle(page: SitePage) {
-  return page.kind === 'home' ? page.title : `${page.title} — Tanishq Ray`;
+  return page.kind === 'home' ? SITE_NAME : `${page.title} — ${SITE_NAME}`;
+}
+
+export function canonicalPath(page: SitePage) {
+  const destination = page.kind === 'article' ? researchDestinations[page.item.id] : undefined;
+  return destination ? projectPath(destination.projectId) : page.path;
 }
 
 export const LEGACY_HOME_LINKS: Readonly<Record<string, string>> = {
   '#about': ABOUT.path,
   '#projects': ARCHIVE.path,
   '#experience': `${ABOUT.path}#experience`,
-  '#research': WRITING.path,
-  '#skills': `${ABOUT.path}#skills`,
+  '#skills': `${ABOUT.path}#certifications`,
   '#contact': CONTACT.path,
 };

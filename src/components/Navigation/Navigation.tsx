@@ -1,10 +1,11 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { ARCHIVE, SITE_NAV, WRITING, type SitePage } from '../../data/siteRoutes';
+import { ARCHIVE, PRIMARY_MENU, RESUME, SITE_NAME, WRITING, type SitePage } from '../../data/siteRoutes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { lockScroll, unlockScroll } from '../../utilities/scrollLock';
 import { MenuArtwork } from './MenuArtwork';
+import { MenuMusicPlayer } from './MenuMusicPlayer';
 import logoPng from '../../../images/logo.png';
 import './Navigation.css';
 
@@ -18,12 +19,12 @@ export function Navigation({ page }: { page: SitePage }) {
   const activeSection = page.kind === 'project' ? ARCHIVE.path
     : page.kind === 'article' ? WRITING.path : page.path;
   const [previewPath, setPreviewPath] = useState(
-    () => SITE_NAV.find(({ path }) => path === activeSection)?.path ?? SITE_NAV[0].path,
+    () => PRIMARY_MENU.find(({ path }) => path === activeSection)?.path ?? PRIMARY_MENU[0].path,
   );
 
   useEffect(() => {
     const hero = page.kind === 'home' ? document.querySelector('.intro') : null;
-    const darkProjectHero = document.querySelector('.clearspeak-hero, .aerion-hero');
+    const darkProjectHero = document.querySelector('.clearspeak-hero, .aerion-hero, .about-editorial__dark');
     const orionHero = document.querySelector('.orion-hero-track');
     const orionPipeline = document.querySelector('.orion-pipeline-track');
     const openingMotion = window.matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 541px)');
@@ -138,7 +139,7 @@ export function Navigation({ page }: { page: SitePage }) {
 
   return (
     <header className={`site-header${overHero ? '' : ' site-header--paper'}`}>
-      <a href="/" aria-label="Tanishq Ray, home" aria-current={page.kind === 'home' ? 'page' : undefined} className="site-header__brand">
+      <a href="/" aria-label={`${SITE_NAME}, home`} aria-current={page.kind === 'home' ? 'page' : undefined} className="site-header__brand">
         <img src={logoPng} alt="Tanishq Ray" className="site-header__logo" />
       </a>
       <button type="button" className="site-menu__control" aria-haspopup="dialog" aria-expanded={expanded} aria-controls="site-menu" onClick={openMenu}>
@@ -161,7 +162,7 @@ export function Navigation({ page }: { page: SitePage }) {
         <div className="site-menu__sheet site-menu__sheet--middle" data-menu-sheet aria-hidden="true" />
         <div className="site-menu__sheet site-menu__panel" data-menu-sheet data-lenis-prevent>
           <div className="site-menu__bar">
-            <a href="/" aria-label="Tanishq Ray, home" aria-current={page.kind === 'home' ? 'page' : undefined} className="site-header__brand" onClick={followLink}>
+            <a href="/" aria-label={`${SITE_NAME}, home`} aria-current={page.kind === 'home' ? 'page' : undefined} className="site-header__brand" onClick={followLink}>
               <img src={logoPng} alt="Tanishq Ray" className="site-header__logo" />
             </a>
             <button type="button" className="site-menu__control site-menu__control--close" onClick={closeMenu}>
@@ -173,30 +174,35 @@ export function Navigation({ page }: { page: SitePage }) {
             <div className="site-menu__artwork" data-menu-detail aria-hidden="true">
               <MenuArtwork activePath={previewPath} />
             </div>
-            <nav aria-label="Primary navigation">
-              <ul className="site-menu__list">
-                {SITE_NAV.map((item, index) => (
-                  <li key={item.path}>
-                    <a
-                      href={item.path}
-                      className={activeSection === item.path ? 'is-current' : undefined}
-                      aria-current={page.path === item.path ? 'page' : undefined}
-                      onPointerEnter={() => setPreviewPath(item.path)}
-                      onFocus={() => setPreviewPath(item.path)}
-                      onClick={followLink}
-                    >
-                      <span className="site-menu__label-mask">
-                        <span className="site-menu__label" data-menu-link>
-                          <span className="site-menu__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                          <span>{item.label}</span>
-                          <span className="site-menu__direction" aria-hidden="true">↗</span>
+            <div className="site-menu__links">
+              <nav aria-label="Primary navigation">
+                <ul className="site-menu__list">
+                  {PRIMARY_MENU.map((item, index) => (
+                    <li key={item.path}>
+                      <a
+                        href={item.path}
+                        target={item.path === RESUME.path ? '_blank' : undefined}
+                        rel={item.path === RESUME.path ? 'noopener noreferrer' : undefined}
+                        className={activeSection === item.path ? 'is-current' : undefined}
+                        aria-current={page.path === item.path ? 'page' : undefined}
+                        onPointerEnter={() => setPreviewPath(item.path)}
+                        onFocus={() => setPreviewPath(item.path)}
+                        onClick={item.path === RESUME.path ? closeMenu : followLink}
+                      >
+                        <span className="site-menu__label-mask">
+                          <span className="site-menu__label" data-menu-link>
+                            <span className="site-menu__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                            <span>{item.label}</span>
+                            <span className="site-menu__direction" aria-hidden="true">↗</span>
+                          </span>
                         </span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <MenuMusicPlayer menuOpen={expanded} />
+            </div>
           </div>
         </div>
       </dialog>

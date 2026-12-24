@@ -1,123 +1,74 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import aerion from '../assets/aerion-logo.png';
+import marrow from '../assets/marrow/cover.png';
+import orion from '../assets/orion-macbook.png';
+import enroute from '../assets/enroute-logo.png';
+import urus from '../assets/urus/solar-array.png';
+import strangerThings from '../assets/stranger-things-macbook.png';
 import { EXPLORE_PROJECTS, PROJECTS_DATA, type ProjectItem } from '../data/portfolio';
 import { projectPath } from '../data/siteRoutes';
-
 import './ProjectsSection.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const artwork: Record<string, string> = {
+  marrow,
+  orion,
+  enroute,
+  urus,
+  'stranger-things': strangerThings,
+  aerion,
+  clearspeak: '/clearspeak/intro-wordmark.png',
+};
 
-type FilterCategory = 'ALL' | ProjectItem['category'];
-const CATEGORIES: FilterCategory[] = ['ALL', 'AI / ML', 'FULL-STACK', 'WEB'];
+const names: Record<string, string> = {
+  orion: 'Orion',
+  urus: 'URUS',
+  aerion: 'Aerion',
+};
 
-export function ProjectsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeCategory, setActiveCategory] = useState<FilterCategory>('ALL');
-  const [expandedId, setExpandedId] = useState<string | null>(PROJECTS_DATA[0].id);
-
-  const projects = activeCategory === 'ALL'
-    ? PROJECTS_DATA
-    : PROJECTS_DATA.filter((project) => project.category === activeCategory);
-
-  useLayoutEffect(() => {
-    ScrollTrigger.refresh();
-  }, [activeCategory, expandedId]);
+function ProjectTile({ project }: { project: ProjectItem }) {
+  const image = artwork[project.id];
 
   return (
-    <section id="projects" ref={sectionRef} className="work-index" aria-labelledby="work-title" tabIndex={-1}>
+    <article className="work-tile" data-project={project.id}>
+      <div className="work-tile__top">
+        <span>{project.category}</span>
+        {project.id === 'aerion' && <span>Coming soon</span>}
+      </div>
+      {image && <img className="work-tile__art" src={image} alt="" loading="lazy" />}
+      <div className="work-tile__body">
+        <h2>
+          <a href={projectPath(project.id)}>
+            {names[project.id] ?? project.title}
+            <span className="work-tile__arrow" aria-hidden="true">↗</span>
+          </a>
+        </h2>
+        <p>{project.summary}</p>
+      </div>
+    </article>
+  );
+}
 
+export function ProjectsSection() {
+  return (
+    <section id="projects" className="work-index" aria-labelledby="work-title" tabIndex={-1}>
       <header className="work-index__header">
-        <div className="work-index__heading">
-          <h1 id="work-title">Work archive</h1>
-        </div>
-
-        <div className="work-index__filters" role="group" aria-label="Filter projects">
-          {CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+        <h1 id="work-title">Work archive</h1>
       </header>
 
-      <div className="work-index__list">
-        {projects.map((project) => {
-          const isOpen = expandedId === project.id;
-          const panelId = `project-${project.id}`;
-
-          return (
-            <article key={project.id} className="work-index__entry">
-              <div className="work-index__row">
-                <span className="work-index__number" aria-hidden="true">{project.index}</span>
-                <h2>
-                  {project.id === 'stranger-things' ? (
-                    <a className="work-index__name" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      {project.title} ↗<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <a className="work-index__name" href={projectPath(project.id)}>{project.title}</a>
-                  )}
-                </h2>
-                <span className="work-index__category">{project.category}</span>
-                <button
-                  type="button"
-                  className="work-index__sign"
-                  aria-label={`Project summary for ${project.title}`}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setExpandedId(isOpen ? null : project.id)}
-                >
-                  <span aria-hidden="true">{isOpen ? '−' : '+'}</span>
-                </button>
-              </div>
-
-              <div id={panelId} className="work-index__panel" hidden={!isOpen}>
-                <div>
-                  <p className="work-index__summary">{project.summary}</p>
-                  {(project.context || project.period) && <p className="work-index__context">{[project.context, project.period].filter(Boolean).join(' · ')}</p>}
-                </div>
-                <div className="work-index__details">
-                  {project.tech.length > 0 && (
-                    <ul className="work-index__tech" aria-label="Technologies">
-                      {project.tech.map((technology) => <li key={technology}>{technology}</li>)}
-                    </ul>
-                  )}
-                  {(project.liveUrl || project.githubUrl) && (
-                    <div className="work-index__links">
-                      {project.liveUrl && (
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          Live demo <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                          GitHub <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </article>
-          );
-        })}
+      <div className="work-bento">
+        {PROJECTS_DATA.map(project => <ProjectTile key={project.id} project={project} />)}
+        <blockquote className="work-quote work-quote--new">“I'm always down for something new”</blockquote>
+        <blockquote className="work-quote work-quote--mix">“A mix of AI/ML , Full Stack &amp; Agentic AI Automation”</blockquote>
       </div>
+
       <section className="work-index__explore" aria-labelledby="explore-projects-title">
         <h2 id="explore-projects-title">Explore more by Tanishq</h2>
-        <ul role="list">
+        <ul className="work-mini-bento" role="list">
           {EXPLORE_PROJECTS.map(({ title, liveUrl }) => (
             <li key={title}>
-              {liveUrl ? (
-                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-                  {title} ↗<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ) : title}
+              {liveUrl ? <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  <span className="work-mini-bento__name">{title}</span><span className="work-mini-bento__arrow" aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a> : <span className="work-mini-bento__name">{title}</span>}
             </li>
           ))}
         </ul>
@@ -125,6 +76,3 @@ export function ProjectsSection() {
     </section>
   );
 }
-
-
-

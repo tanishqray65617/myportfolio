@@ -1,4 +1,4 @@
-import { SITE_NAV } from '../../data/siteRoutes';
+import { PRIMARY_MENU } from '../../data/siteRoutes';
 
 const profiles = [
   { lobe: 2, fold: 0.18, tilt: -0.5 },
@@ -28,7 +28,7 @@ const drawings = profiles.map(({ lobe, fold, tilt }) => (
 export function MenuArtwork({ activePath }: { activePath: string }) {
   return (
     <svg className="site-menu__art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      {SITE_NAV.map(({ path }, index) => (
+      {PRIMARY_MENU.map(({ path }, index) => (
         <path key={path} className={activePath === path ? 'is-active' : ''} d={drawings[index]} />
       ))}
     </svg>

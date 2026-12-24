@@ -142,3 +142,38 @@
   #selected-work { height: auto; }
   .showcase * { transition: none !important; }
 }
+.showcase__rail .showcase__rail-logo {
+  display: block;
+  height: calc(var(--rail) * .76);
+  width: auto;
+  max-width: 95%;
+  object-fit: contain;
+}
+.showcase__rail button:is([aria-pressed="true"], :hover) .showcase__rail-logo[data-project="enroute"] {
+  filter: brightness(0) invert(1);
+}
+.showcase__rail .showcase__rail-logo[data-project="clearspeak"] {
+  width: 74%;
+  height: calc(var(--rail) * .49);
+  max-width: none;
+}
+.showcase__rail button:nth-child(even) .showcase__rail-logo[data-project="clearspeak"],
+.showcase__rail button:is([aria-pressed="true"], :hover) .showcase__rail-logo[data-project="clearspeak"] {
+  filter: brightness(0) invert(1);
+}
+.showcase__rail .showcase__rail-logo[data-project="stranger-things"] {
+  width: 65%;
+  height: calc(var(--rail) * .53);
+}
+.showcase__rail .showcase__rail-logo[data-project="urus"] {
+  width: 74%;
+  height: calc(var(--rail) * .53);
+}
+.showcase__rail button:nth-child(even) .showcase__rail-logo[data-project="urus"],
+.showcase__rail button:is([aria-pressed="true"], :hover) .showcase__rail-logo[data-project="urus"] {
+  filter: brightness(0) invert(1);
+}
+.showcase__rail button:nth-child(even):not([data-mark="5"]) .showcase__rail-logo[data-project="stranger-things"],
+.showcase__rail button:is([aria-pressed="true"], :hover) .showcase__rail-logo[data-project="stranger-things"] {
+  filter: brightness(0) invert(1);
+}

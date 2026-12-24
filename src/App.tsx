@@ -25,7 +25,7 @@ function enteredFromAnotherPage() {
 
 export function App() {
   const [page] = useState(() => findSitePage(window.location.pathname));
-  const [internalArrival] = useState(enteredFromAnotherPage);
+  const [internalArrival] = useState(() => Boolean(window.location.hash) || enteredFromAnotherPage());
   const [replayKey, setReplayKey] = useState(0);
   const [invertedMode, setInvertedMode] = useState(false);
 
@@ -73,7 +73,7 @@ export function App() {
       <div className={invertedMode ? 'invert transition-[filter] duration-300' : ''}>
         <a href="#main" className="skip-to-content sr-only focus:not-sr-only">Skip to content</a>
         <Navigation page={page} />
-        <main id="main" tabIndex={-1} className={page.kind === 'home' ? undefined : 'portfolio-main--interior'}>
+        <main id="main" tabIndex={-1} className={page.kind === 'home' ? undefined : page.kind === 'project' ? 'portfolio-main--interior portfolio-main--project' : 'portfolio-main--interior'}>
           <PortfolioPage page={page} replayKey={replayKey} />
           {page.kind === 'project' && page.item.id === 'urus' && <UrusFuture />}
         </main>

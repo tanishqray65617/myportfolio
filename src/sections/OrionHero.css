@@ -180,7 +180,6 @@
   z-index: 1;
 }
 .orion-hero__copy { z-index: 2; }
-.portfolio-main--interior:has(> .orion-study) { padding-top: 0; }
 .orion-chapter.orion-overview { border-top: 0; }
 .orion-overview > .orion-overview__statement {
   max-width: 56ch;

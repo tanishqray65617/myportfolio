@@ -210,13 +210,13 @@ export const PROJECTS_DATA: ProjectItem[] = [
 
 export const EXPLORE_PROJECTS: { title: string; liveUrl?: string }[] = [
   { title: 'HRCRM', liveUrl: 'https://hrcrm-orcin.vercel.app/' },
-  { title: 'Atmograph' },
-  { title: 'Ecotwin' },
+  { title: 'Atmograph', liveUrl: 'https://github.com/tanishqray65617/AtmoGraph-Supply-Chain-Ripple-Effect-Predictor/tree/tanishq' },
+  { title: 'ExamPortal FTP', liveUrl: 'https://github.com/tanishqray65617/FTP-server' },
   { title: 'ResourceHub', liveUrl: 'https://elegant-speculoos-e185a9.netlify.app/' },
-  { title: 'CMEUJJAIN', liveUrl: 'https://cmeujjain.in/' },
+  { title: 'CMEUJJAIN', liveUrl: 'https://cmeinstitute.netlify.app/' },
   { title: 'RakmeMarine', liveUrl: 'https://www.rakmemarine.com/' },
   { title: 'GoldenScan' },
-  { title: 'Hitnext2026' },
+  { title: 'Hitnext2026', liveUrl: 'https://hitnext2026.vercel.app/' },
   { title: 'VanNetra FRA Atlas' },
   { title: 'YT Automation Clipper' },
 ];

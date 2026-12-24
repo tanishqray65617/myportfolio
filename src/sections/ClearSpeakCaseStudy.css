@@ -1,6 +1,5 @@
 .clearspeak-study { background: var(--color-linen); color: var(--color-paper-ink); }
 .clearspeak-intro, .clearspeak-gallery { padding: clamp(2.5rem, 6vw, 6rem) var(--gutter); }
-.portfolio-main--interior:has(> .clearspeak-study) { padding-top: 0; }
 .clearspeak-hero { background: var(--color-void); }
 .clearspeak-hero__media {
   display: block;

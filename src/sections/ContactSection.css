@@ -1,0 +1,29 @@
+.portfolio-main--interior:has(> .contact-page) { background: var(--color-linen); }
+.contact-page {
+  min-height: calc(100svh - 3.5rem);
+  padding: clamp(3rem, 10vw, 10rem) var(--gutter);
+  background: var(--color-linen);
+  color: var(--color-paper-ink);
+}
+.contact-page h1 {
+  margin: 0 0 .23em;
+  font-size: clamp(2.8rem, 9vw, 10rem);
+  font-weight: 650;
+  line-height: .94;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+}
+.contact-page__email {
+  font-size: clamp(1.1rem, 4.25vw, 3.6rem);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.contact-page a { color: inherit; text-decoration: underline; text-underline-offset: .17em; }
+.contact-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem clamp(1.5rem, 5vw, 5.5rem);
+  margin: clamp(2.5rem, 7vw, 6rem) 0 0;
+}
+.contact-page__links dt { margin-bottom: .4rem; font: .72rem/1.4 var(--font-mono); color: var(--color-ink-muted); }
+.contact-page__links dd { margin: 0; }

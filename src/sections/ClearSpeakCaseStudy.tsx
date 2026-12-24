@@ -1,5 +1,5 @@
 import AccordionGallery from '../components/AccordionGallery/AccordionGallery';
-import { ARCHIVE } from '../data/siteRoutes';
+import { ARCHIVE, researchListingPath } from '../data/siteRoutes';
 import './ClearSpeakCaseStudy.css';
 
 const items = [
@@ -33,8 +33,8 @@ const items = [
 export function ClearSpeakPromo({ preview = false }: { preview?: boolean }) {
   return (
     <video className={preview ? undefined : 'clearspeak-hero__media'} src="/clearspeak/promo.mp4"
-      poster="/clearspeak/promo-poster.jpg" autoPlay={!preview} muted loop playsInline
-      controls={preview} preload={preview ? 'none' : 'metadata'}
+      poster="/clearspeak/promo-poster.jpg" autoPlay muted loop playsInline
+      preload="metadata"
       width={1280} height={720} aria-label="ClearSpeak promotional video" />
   );
 }
@@ -54,7 +54,7 @@ export function ClearSpeakCaseStudy() {
               width={1353} height={517} />
           </h1>
         </div>
-        <div className="clearspeak-abstract">
+        <div className="clearspeak-abstract" id="clearspeak-abstract">
           <h2>Research in progress</h2>
           <p>
             The prevailing industry standard for accessible captioning relies on verbatim Automated Speech
@@ -75,6 +75,7 @@ export function ClearSpeakCaseStudy() {
             reading complexity, verified via the LIX readability metric and SARI scores, while maintaining
             a strict semantic preservation score of 0.9412.
           </p>
+          <a className="page-link" href={researchListingPath('clearspeak')}>Research notes ↗</a>
         </div>
       </section>
 

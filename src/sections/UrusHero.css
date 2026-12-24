@@ -1,4 +1,3 @@
-.portfolio-main--interior:has(.urus-hero-track) { padding-top: 0; }
 
 .urus-hero {
   position: relative;
@@ -29,6 +28,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .urus-hero-track { min-height: 285svh; }
   .urus-hero { position: sticky; top: 0; }
+  .urus-hero__letter, .urus-hero__details { --urus-reveal: 0; opacity: var(--urus-reveal); }
 }
 @media (max-width: 760px) {
   .urus-cutout--wind { width: min(33vw, 28svh); left: 3%; top: 13%; }

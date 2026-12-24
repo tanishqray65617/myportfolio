@@ -18,6 +18,11 @@ export function EnRouteHero() {
         <a className="page-link" href={ARCHIVE.path}>← Work archive</a>
         <h1>EnRoute</h1>
         <p>Live campus bus tracking for NMIMS Indore.</p>
+        <a className="page-link enroute-hero__download"
+          href="/enroute/EnRoute-Campus-Tracker-debug.apk" download>
+          Download APK ↓
+        </a>
+        <p className="enroute-hero__download-meta">Android debug build · 8.4 MB</p>
       </div>
       <PhoneCarousel images={screens} />
     </header>

@@ -1,4 +1,9 @@
-# React + TypeScript + Vite
+# by Tanishq
+
+Set the `SITE_URL` environment variable to the portfolio’s public origin when running `npm run build`.
+The build uses that origin for canonical links and `dist/sitemap.xml`.
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

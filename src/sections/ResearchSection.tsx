@@ -58,6 +58,7 @@ export function ResearchSection({ featured = false }: { featured?: boolean }) {
         {RESEARCH_DATA.map((item) => (
           <article
             key={item.id}
+            id={item.id}
             data-research-item
             className="flex flex-col justify-between bg-[var(--color-ink)] p-6 sm:p-10"
           >

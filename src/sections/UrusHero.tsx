@@ -31,10 +31,12 @@ export function UrusHero() {
           xPercent: x, yPercent: y, rotation, scale: 1.13, duration: 1.25, ease: 'sine.inOut',
         }, .12);
       });
-      sequence.from('.urus-hero__letter', {
-        autoAlpha: 0, duration: .01, stagger: .24,
-      }, 1.24);
-      sequence.from('.urus-hero__details', { autoAlpha: 0, y: 14, duration: .35 }, 2.08);
+      sequence.to('.urus-hero__letter', {
+        '--urus-reveal': 1, duration: .01, stagger: .24,
+      }, 1.38);
+      sequence.to('.urus-hero__details', {
+        '--urus-reveal': 1, duration: .35, ease: 'sine.out',
+      }, 2.25);
       sequence.to({}, { duration: .45 });
     });
     return () => media.revert();

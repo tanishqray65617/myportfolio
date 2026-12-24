@@ -17,7 +17,7 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
   gap: 1rem;
-  padding: clamp(2rem, 6vw, 6rem) var(--gutter) 2rem;
+  padding: clamp(4.5rem, 6vw, 6rem) var(--gutter) 2rem;
   background: var(--color-linen);
   color: var(--color-paper-ink);
 }
@@ -32,3 +32,5 @@
   .enroute-hero { grid-template-columns: 1fr; }
   .enroute-hero .phone-carousel { --phone-width: clamp(9rem, 47vw, 18rem); }
 }
+.enroute-hero__download { display: inline-block; margin-top: 1.5rem; }
+.enroute-hero .enroute-hero__download-meta { font: .72rem/1.4 var(--font-mono); }

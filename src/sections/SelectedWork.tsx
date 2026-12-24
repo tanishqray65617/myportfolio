@@ -6,8 +6,16 @@ import { getLenisInstance } from '../animations/scroll';
 import { PROJECTS_DATA as projects } from '../data/portfolio';
 import { ARCHIVE, projectPath } from '../data/siteRoutes';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import urusLogo from '../assets/urus/home-logo.png';
+import strangerThingsLogo from '../assets/stranger-things-home-logo.webp';
+import orionLogo from '../assets/orion-home-logo.png';
+import marrowIcon from '../assets/marrow/home-icon.png';
+import aerionLogo from '../assets/aerion-home-logo.png';
+import enrouteLogo from '../assets/enroute-logo.png';
 import './SelectedWork.css';
 
+const logos: Record<string, string> = { urus: urusLogo, 'stranger-things': strangerThingsLogo, orion: orionLogo, marrow: marrowIcon, aerion: aerionLogo, enroute: enrouteLogo, clearspeak: '/clearspeak/intro-wordmark.png' };
+const shortTitles: Record<string, string> = { aerion: 'Aerion', orion: 'Orion' };
 const count = projects.length;
 const number = (n: number) => String(n + 1).padStart(2, '0');
 
@@ -72,7 +80,7 @@ export function SelectedWork() {
         <div className="showcase__titles" aria-live="polite">
           {projects.map((item, i) => (
             <h3 key={item.id} className="showcase__slide" inert={active !== i}>
-              <a href={projectPath(item.id)}>{item.title}</a>
+              <a href={projectPath(item.id)}>{shortTitles[item.id] ?? item.title}</a>
             </h3>
           ))}
         </div>
@@ -95,7 +103,9 @@ export function SelectedWork() {
                 aria-pressed={!clone && i===active} tabIndex={!clone && i===active ? 0 : -1}
                 onClick={e => { if (!e.detail || Math.abs(startX.current-e.clientX)<40) select(i); }}
                 data-mark={i}>
-                <svg viewBox="0 0 100 100" aria-hidden="true">{marks[i]}</svg>
+                {logos[projects[i].id]
+                  ? <img className="showcase__rail-logo" data-project={projects[i].id} src={logos[projects[i].id]} alt="" />
+                  : <svg viewBox="0 0 100 100" aria-hidden="true">{marks[i]}</svg>}
               </button>;
             })}
           </div>

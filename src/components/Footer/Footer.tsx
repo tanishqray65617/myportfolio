@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createFooterAnimations } from '../../animations/footerTimeline';
 import { getLenisInstance, SCROLL_TRAVEL } from '../../animations/scroll';
-import { SITE_NAV } from '../../data/siteRoutes';
+import { ABOUT, ARCHIVE, COMMUNITY, CONTACT } from '../../data/siteRoutes';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { DEFAULT_FOOTER_CONFIG, type FooterConfig } from './footer.config';
 
@@ -15,6 +15,7 @@ export interface FooterProps {
 }
 
 const REFERENCE_FONT_SIZE = 100;
+const FOOTER_NAV = [ABOUT, ARCHIVE, COMMUNITY, CONTACT];
 
 /**
  * Full-screen monochromatic brutalist footer.
@@ -156,7 +157,7 @@ export function Footer({ config = DEFAULT_FOOTER_CONFIG }: FooterProps) {
       <div className="mx-auto flex w-full flex-col justify-between gap-12 px-[var(--gutter)] pt-[clamp(3.25rem,8vh,6.5rem)] md:flex-row md:items-end">
         <nav aria-label="Footer navigation">
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {SITE_NAV.map((item) => (
+            {FOOTER_NAV.map((item) => (
               <li key={item.path}>
                 <a href={item.path} className="inline-block text-sm text-[var(--color-ink-secondary)] hover:underline">{item.label}</a>
               </li>

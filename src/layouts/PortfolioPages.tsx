@@ -1,3 +1,4 @@
+import { CommunityBento } from '../sections/CommunityBento';
 import { UrusMarketplace } from '../sections/UrusMarketplace';
 import { UrusHero } from '../sections/UrusHero';
 import { AerionHero } from '../sections/AerionHero';
@@ -12,15 +13,15 @@ import { SelectedWork } from '../sections/SelectedWork';
 import type { ReactNode } from 'react';
 import { Hero } from '../components/Preloader/Hero';
 import { RESEARCH_DATA, type ProjectItem, type ResearchItem } from '../data/portfolio';
-import { ARCHIVE, COMMUNITY, CONTACT, WRITING, articlePath, projectPath, type SitePage } from '../data/siteRoutes';
+import { ARCHIVE, COMMUNITY, WRITING, articlePath, projectPath, type SitePage } from '../data/siteRoutes';
 import { AboutSection } from '../sections/AboutSection';
 import { ExperienceSection } from '../sections/ExperienceSection';
 import { HomeStatement } from '../sections/HomeStatement';
-import { InterestsContactSection } from '../sections/InterestsContactSection';
+import { ContactSection } from '../sections/ContactSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
 import { ResearchIndex } from '../sections/ResearchIndex';
 import { ResearchSection } from '../sections/ResearchSection';
-import { SkillsAchievementsSection } from '../sections/SkillsAchievementsSection';
+import { CertificationsSection } from '../sections/CertificationsSection';
 import './PortfolioPages.css';
 
 function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
@@ -127,10 +128,9 @@ export function PortfolioPage({ page, replayKey }: { page: SitePage; replayKey: 
     case 'about':
       return (
         <>
-          <PageHeader title={page.title} />
           <AboutSection />
           <ExperienceSection />
-          <SkillsAchievementsSection />
+          <CertificationsSection />
           <div className="page-content detail-links">
             <a className="page-link" href={COMMUNITY.path}>Community work ↗</a>
             <a className="page-link" href={ARCHIVE.path}>Work archive ↗</a>
@@ -151,12 +151,11 @@ export function PortfolioPage({ page, replayKey }: { page: SitePage; replayKey: 
       return (
         <>
           <PageHeader title={page.title} />
-          <InterestsContactSection page="community" />
-          <div className="page-content"><a className="page-link" href={CONTACT.path}>Get in touch ↗</a></div>
+          <CommunityBento />
         </>
       );
     case 'contact':
-      return <><PageHeader title={page.title} /><InterestsContactSection page="contact" /></>;
+      return <ContactSection />;
     case 'not-found':
       return (
         <>

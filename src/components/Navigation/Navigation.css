@@ -247,7 +247,7 @@
     overflow: clip;
   }
 
-  .site-menu__body nav {
+  .site-menu__links {
     position: relative;
     width: 100%;
   }

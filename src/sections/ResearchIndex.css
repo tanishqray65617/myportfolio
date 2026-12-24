@@ -68,4 +68,4 @@
 @media (prefers-reduced-motion: reduce) {
   .research-index__entries button { transition: none; }
 }
-.research-index__visual video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-void); }
+.research-index__visual video { border-radius: .85rem; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--color-void); }

@@ -6,7 +6,7 @@ import radiograph from '../assets/marrow/attention-radiograph.png';
 import outlines from '../assets/marrow/attention-outlines.png';
 import anatomicalRoi from '../assets/marrow/attention-anatomical-roi.png';
 import pathologicalFocus from '../assets/marrow/attention-pathological-focus.png';
-import { ARCHIVE, WRITING } from '../data/siteRoutes';
+import { ARCHIVE, researchListingPath } from '../data/siteRoutes';
 import './MarrowCaseStudy.css';
 
 const marrowUrl = 'https://marrow-website-tau.vercel.app/';
@@ -25,7 +25,7 @@ export function MarrowCaseStudy() {
       <header>
         <nav aria-label="Marrow navigation">
           <a className="page-link" href={ARCHIVE.path}>← Work archive</a>
-          <a className="page-link" href={WRITING.path}>Research notes ↗</a>
+          <a className="page-link" href={researchListingPath('marrow-research')}>Research notes ↗</a>
         </nav>
         <div className="marrow-overview" id="marrow-overview">
           <div>
